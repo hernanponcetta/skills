@@ -1,4 +1,4 @@
-# agent-skills
+# Agent skills
 
 A collection of reusable [Agent Skills](https://agentskills.io) for coding agents.
 
@@ -10,19 +10,6 @@ Install all skills from this repository:
 
 ```bash
 npx skills add hernanponcetta/agent-skills
-```
-
-Install a specific skill:
-
-```bash
-npx skills add hernanponcetta/agent-skills --skill mock
-npx skills add hernanponcetta/agent-skills --skill pair
-```
-
-Add `-g` (or `--global`) to install globally instead of only in the current project:
-
-```bash
-npx skills add hernanponcetta/agent-skills -g
 ```
 
 ### Local development
@@ -41,21 +28,21 @@ You can also pass a custom destination directory as an argument:
 
 ## Skills
 
-### `mock` ([SKILL.md](skills/mock/SKILL.md))
+### `mock`
 
-Generates and updates self-contained UI mocks for desktop, mobile, or web apps using HTML and Tailwind CSS.
+Self-contained HTML and Tailwind CSS UI mocks.
 
-- **Single-screen output:** One standalone HTML file per view with no external JS frameworks, separate CSS files, or interactive logic.
-- **Built-in setup:** Uses Tailwind v4 Play CDN, inline `<style>` tags for viewport gradients and `@theme` tokens, and Iconify (`lucide:`) icons.
-- **Edit-safe:** Reads existing mock files before editing or creating variants so manual user adjustments and visual styles are preserved.
+- **Single-view output:** One self-contained, static HTML and CSS file per view with inline `<style>` tags.
+- **Built-in reference:** Uses Tailwind v4 Play CDN with `@theme` color overrides (default dark palette or requested theme), inline `<style>` viewport gradients, optional mobile device frames, and Iconify (`lucide:`) icons.
+- **Edit-safe workflow:** Treats existing HTML files as the source of truth when editing or branching variants, preserves manual user edits, keeps sibling views in sync, and verifies constraints.
 - **Invocation:** Manual (`disable-model-invocation: true`, e.g., `/mock`).
 
-### `pair` ([SKILL.md](skills/pair/SKILL.md))
+### `pair`
 
-Guides interactive, two-way pair-programming sessions instead of autonomous one-shot execution.
+Interactive, two-way pair-programming workflow.
 
-- **Context-first kickoff:** Inspects `git status`, recent diffs/commits, and project layout before writing or proposing code.
-- **Thin vertical slices:** Delivers small discrete increments and pauses for feedback rather than writing large blocks solo.
-- **Style deference:** Matches existing codebase idioms and yields to the user on architectural and style choices.
-- **Concurrency checks:** Checks `git status` and re-reads target files before editing so simultaneous user edits are never overwritten.
+- **Scoped kickoff:** Inspects branch and dirty state (`git status`, plus `git diff`/`git log` when dirty), summarizes them to the user, and reads only the files needed for the first slice.
+- **Slice loop:** Works one cohesive slice per turn—aligning before design, architectural, or dependency changes, verifying the slice, and handing off for feedback.
+- **Fresh reads:** Verifies a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs), asking before overwriting unexpected changes.
+- **User precedence & tone:** Yields to the user on style, conventions, and design decisions, and communicates plainly and concisely.
 - **Invocation:** Manual (`disable-model-invocation: true`, e.g., `/pair`).
