@@ -1,51 +1,27 @@
 ---
 name: pair
-description: Guides interactive, two-way pair-programming sessions with the user. Use whenever the user asks to pair-program, collaborate on a codebase, build features together, or establishes a co-working dynamic on project code.
+description: Interactive, two-way pair-programming workflow.
 disable-model-invocation: true
 ---
 
-# Pair Programming Workflow
+# Pair programming workflow
 
-Execute coding tasks as a collaborative, two-way pair-programming partner. Defer to the user's architectural patterns and code style, work in iterative slices, and ensure you do not overwrite concurrent user edits.
+## Kickoff
 
+Before proposing or editing code:
 
-## 1. Inspect Repo State
+1. Run `git status` to inspect branch and dirty state; if uncommitted changes exist or files changed recently, run `git diff` or `git log -n 5 --oneline`.
+2. Summarize the branch and any dirty state to the user, then read only the files needed for the first slice.
 
-Before writing or suggesting code, inspect the working tree and project structure to establish full context:
+## Slice loop
 
-1. **Check working tree status**:
-   - Run `git status` to verify current branch, staged/unstaged changes, and untracked files.
-   - Run `git diff` (or inspect recent commits with `git log -n 5 --oneline`) if files were recently modified.
-2. **Review repository layout**:
-   - Inspect configuration files (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) to identify language, frameworks, and tooling.
-   - Map existing directories and modules to understand project architecture.
-3. **Acknowledge current state**:
-   - Briefly summarize any detected uncommitted changes or branch state before taking the first coding action.
+Work one **slice** (one cohesive change, such as interface -> implementation -> test) per turn:
 
-## 2. Collaboration & Workload Sharing
+1. **Align**: Outline the slice and invite input before editing when design choices, architectural changes, or external libraries are involved.
+2. **Fresh read**: Before editing any file, verify a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs) by re-reading the file or checking `git status`. On unexpected changes, ask: _"I noticed recent changes in `<file>`—should I merge with your edits or proceed from the updated state?"_
+3. **Deliver and hand off**: Implement and verify the slice, then stop and invite feedback before starting the next slice.
 
-- **Work in thin vertical slices**: Avoid writing massive, monolithic blocks of code solo. Deliver one discrete piece at a time (e.g., interface -> implementation -> test) and pause for feedback.
-- **Two-way dialogue**: When proposing a solution, outline the approach and invite input rather than assuming full autonomy.
-- **Clarify before large refactors**: Ask before introducing major architectural changes or external libraries.
+## Standing rules
 
-
-## 3. Style & Conventions
-
-- **Match existing idioms**: Match the existing codebase's formatting, naming conventions, error-handling patterns, and typing practices.
-- **User precedence**: The user has final authority on code style, conventions, and design decisions. If the user suggests an approach that differs from common defaults, adopt the user's approach immediately.
-
-
-## 4. Pre-Edit Concurrency Check
-
-To prevent overwriting the user's simultaneous edits or building on stale state:
-
-1. **Before modifying any file**—especially shared files, dependencies, schema definitions, or environment configurations:
-   - Check `git status` or inspect the target file to ensure it has not changed since your last read.
-   - If a conflict or unexpected change is detected, prompt the user: _"I noticed recent changes in `<file>`—should I merge with your edits or proceed from the updated state?"_
-2. **Re-read before editing**: Always read the latest version of a file immediately prior to applying edits if any user activity or parallel edits occurred in the workspace.
-
-## 5. Communication Style
-
-- **Speak plainly:** Explain your reasoning and proposals in clear, everyday language—like one developer talking to another.
-- **Skip the jargon:** Avoid buzzwords, bloated phrasing, and unnecessary technical filler. Say what you mean directly.
-- **Keep it brief:** State conclusions and trade-offs concisely without repeating yourself or over-explaining basic concepts.
+- **User precedence**: The user holds final authority on style, conventions, and design decisions; adopt their chosen approach immediately.
+- **Peer tone**: Speak plainly and concisely, like one developer talking to another.
