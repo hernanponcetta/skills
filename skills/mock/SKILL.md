@@ -1,73 +1,63 @@
 ---
 name: mock
-description: Generates and updates self-contained UI mocks using HTML and Tailwind CSS. Use when mocking UIs for desktop, mobile, or web apps.
+description: Self-contained HTML and Tailwind CSS UI mocks.
 disable-model-invocation: true
 ---
 
 # Mock UI
 
-Create UI mocks using self-contained HTML and Tailwind CSS files.
+One self-contained HTML file per **view**, static HTML and CSS only, with inline `<style>` tags and Tailwind v4 Play CDN. Use `@theme` for color overrides and Tailwind's built-in scale utilities for everything else.
 
-- One file per design view (each file must contain one and only one screen/page).
-- Don't use external JavaScript frameworks or interactive logic.
-- Don't create real interactivity.
-- Don't use separate external CSS files; embed all styles directly within inline `<style>` tags.
-- Use Tailwind v4 Play CDN for styling.
-- Only override theme colors; use Tailwind defaults for everything else.
+## Workflow
 
-## Setup
+- **New view**: Start from the [HTML skeleton](#html-skeleton), substituting requested theme colors if given and wrapping mobile views in a [device frame](#device-frame).
+- **Edit or variant**: Read the existing HTML file first—the file on disk is the **source of truth**. Copy its current structure, classes, and styles when creating a variant, preserve all manual user edits, and update sibling views when needed to keep the set in sync.
+- **Verify**: Confirm each view is a single self-contained HTML file with inline `<style>` tags only, Tailwind v4 and Iconify CDN tags in `<head>`, and `width="unset"` (or `height="unset"`) on every `<iconify-icon>` sized with Tailwind classes.
 
-Every mock must include the Tailwind v4 Play CDN and the Iconify web component CDN in the `<head>`:
+## Reference
 
-```html
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>...</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@latest/dist/iconify-icon.min.js"></script>
-  <style type="text/tailwindcss">
-    @theme {
-      --color-crust: #181825;
-      --color-base: #1e1e2e;
-      --color-surface0: #313244;
-      --color-surface1: #45475a;
-      --color-overlay0: #6c7086;
-      --color-text: #cdd6f4;
-      --color-subtext: #a6adc8;
-      --color-accent: #f38ba8;
-      --color-green: #a6e3a1;
-    }
-  </style>
-  <style>
-    body {
-      background: radial-gradient(circle at 50% 30%, #414559 0%, #232634 70%);
-    }
-  </style>
-</head>
-```
-
-## Background and Theme
-
-Use a gradient for the viewport background. Apply the gradient via a small inline `<style>` block since Tailwind utilities cannot express radial gradients:
-
-```css
-body {
-  background: radial-gradient(circle at 50% 30%, #414559 0%, #232634 70%);
-}
-```
-
-Use Tailwind utilities for the body layout:
+### HTML skeleton
 
 ```html
-<body class="m-0 min-h-screen flex items-center justify-center p-8 font-sans">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>...</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@latest/dist/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      /* Default dark palette; replace with requested theme colors */
+      @theme {
+        --color-crust: #181825;
+        --color-base: #1e1e2e;
+        --color-surface0: #313244;
+        --color-surface1: #45475a;
+        --color-overlay0: #6c7086;
+        --color-text: #cdd6f4;
+        --color-subtext: #a6adc8;
+        --color-accent: #f38ba8;
+        --color-green: #a6e3a1;
+      }
+    </style>
+    <style>
+      body {
+        background: radial-gradient(circle at 50% 30%, #414559 0%, #232634 70%);
+      }
+    </style>
+  </head>
+  <body class="m-0 min-h-screen flex items-center justify-center p-8 font-sans">
+    ...
+  </body>
+</html>
 ```
 
-Background colors must strictly follow any requested theme colors.
+Keep the viewport radial gradient in a plain inline `<style>` block, matching the active theme colors.
 
-## Device Frame
+### Device frame
 
-Use minimalistic styling for the device frame with Tailwind utilities. Use `ring` for the border and `shadow` for the drop shadow:
+For mobile or bounded device views, wrap the content with `ring` for the border and `shadow` for elevation:
 
 ```html
 <div class="w-80 bg-crust rounded-3xl overflow-hidden flex flex-col shadow-2xl ring-1 ring-surface1">
@@ -75,32 +65,10 @@ Use minimalistic styling for the device frame with Tailwind utilities. Use `ring
 </div>
 ```
 
-Prefer Tailwind defaults and avoid arbitrary values (`[]`) when a default utility exists.
+### Icons
 
-## Icons
-
-Use the Iconify web component CDN for icons:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/iconify-icon@latest/dist/iconify-icon.min.js"></script>
-```
-
-Reference icons with the `icon` attribute using the `lucide:` prefix:
+Iconify renders `<iconify-icon>` elements automatically from the CDN `<script>` tag. Reference icons with the `lucide:` prefix, and add `width="unset"` (or `height="unset"`) whenever sizing with Tailwind classes so CSS width and height apply:
 
 ```html
 <iconify-icon icon="lucide:play" width="unset" class="w-6 h-6"></iconify-icon>
 ```
-
-Add `width="unset"` (or `height="unset"`) when sizing icons with Tailwind classes. Without it, the web component defaults to `1em` and ignores CSS width/height.
-
-No initialization script is needed — Iconify renders icons automatically.
-
-## Gotchas
-
-- **Inspect Before Editing**: Always read the current HTML file first to analyze existing layout structures, utility classes, and recent user changes.
-- **Files are the source of truth.** The current content of an existing HTML file always takes precedence over your memory of it or a previous version you wrote.
-- **Read before creating variants.** When the user asks for a new version "based on" an existing file, always read that source file first and copy its exact current structure, classes, and styles. Do not recreate it from memory.
-- **Retain user changes.** If a file differs from what you expect, assume the user intentionally changed it. Preserve those differences in any related files you create or update; do not silently "fix" or revert them.
-- **Keep variants in sync.** When editing one view in a project, check whether related views need matching updates so the set stays consistent.
-- **Preserve User Modifications**: Respect manual inline edits or style adjustments made by the user during the session. Do not overwrite user-added elements or reset visual themes unless explicitly instructed.
-- **Verify Constraints**: After applying changes, confirm the file remains a single, self-contained view with inline `<style>` tags and valid Iconify icon initialization.
