@@ -6,6 +6,17 @@ TARGET_DIR="${1:-$HOME/.agents/skills}"
 
 mkdir -p "$TARGET_DIR"
 
+for item in "$TARGET_DIR"/*; do
+  [ -L "$item" ] || continue
+  target="$(readlink "$item")"
+  case "$target" in
+    "$SKILLS_DIR"/*)
+      rm "$item"
+      echo "Removed $(basename "$item") -> $target"
+      ;;
+  esac
+done
+
 for dir in "$SKILLS_DIR"/*/; do
   [ -f "$dir/SKILL.md" ] || continue
   src="${dir%/}"
