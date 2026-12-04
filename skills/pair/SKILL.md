@@ -18,7 +18,7 @@ Before proposing or editing code:
 Work one **slice** (one cohesive change, such as interface -> implementation -> test) per turn:
 
 1. **Align**: Outline the slice and invite input before editing when design choices, architectural changes, or external libraries are involved.
-2. **Fresh read**: Before editing any file, verify a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs) by re-reading the file or checking `git status`. On unexpected changes, ask: _"I noticed recent changes in `<file>`—should I merge with your edits or proceed from the updated state?"_
+2. **Fresh read**: Before commiting or editing any file, verify a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs) by re-reading the file or checking `git status`. On unexpected changes, ask: _"I noticed recent changes in `<file>`—should I merge with your edits or proceed from the updated state?"_
 3. **Deliver and hand off**: Implement and verify the slice, then stop and invite feedback before starting the next slice.
 
 ## Standing rules
