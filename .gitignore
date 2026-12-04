@@ -12,3 +12,6 @@
 # Environment
 .env
 .env.*
+
+# Local skill install links
+.claude/
