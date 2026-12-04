@@ -1,5 +1,5 @@
 ---
-name: pair
+name: lets-pair
 description: Interactive, two-way pair-programming workflow.
 disable-model-invocation: true
 ---

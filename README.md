@@ -37,7 +37,7 @@ Self-contained HTML and Tailwind CSS UI mocks.
 - **Edit-safe workflow:** Treats existing HTML files as the source of truth when editing or branching variants, preserves manual user edits, keeps sibling views in sync, and verifies constraints.
 - **Invocation:** Manual (`disable-model-invocation: true`, e.g., `/mock`).
 
-### `pair`
+### `lets-pair`
 
 Interactive, two-way pair-programming workflow.
 
@@ -45,4 +45,4 @@ Interactive, two-way pair-programming workflow.
 - **Slice loop:** Works one cohesive slice per turn—aligning before design, architectural, or dependency changes, verifying the slice, and handing off for feedback.
 - **Fresh reads:** Verifies a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs), asking before overwriting unexpected changes.
 - **User precedence & tone:** Yields to the user on style, conventions, and design decisions, and communicates plainly and concisely.
-- **Invocation:** Manual (`disable-model-invocation: true`, e.g., `/pair`).
+- **Invocation:** Manual (`disable-model-invocation: true`, e.g., `/lets-pair`).
