@@ -23,9 +23,9 @@ Before proposing or editing code:
 
 Work one **slice** per turn:
 
-1. **Align**: Outline the slice, which **milestone** it advances, and the planned **steps**. Invite input before editing when design choices, architectural changes, or external libraries are involved.
+1. **Align**: State which **milestone** the slice advances, what the slice will accomplish, and the planned **steps** (code + verification). Invite input before editing when design choices, architectural changes, or external libraries are involved.
 2. **Fresh read**: Before committing or editing any file, verify a fresh read since the user's last turn (and immediately before editing shared files, dependencies, schemas, or configs) by re-reading the file or checking `git status`. On unexpected changes, ask: _"I noticed recent changes in `<file>`—should I merge with your edits or proceed from the updated state?"_
-3. **Deliver and hand off**: Execute the steps, verify the result against the milestone's done criterion (or flag what requires manual verification), then stop and invite feedback before starting the next slice.
+3. **Deliver and hand off**: Execute the planned **steps**, verify the slice works (and check against the milestone's done criterion when completing the final slice), then stop and invite feedback before starting the next slice.
 
 ## Standing rules
 
